@@ -53,11 +53,11 @@ const CLIENT_CONFIG = {
   logoInitials: "CR",
   // TODO: yahan client ka asli Google write-review link / Place ID replace kar sakte hain
   googleReviewUrl:
-    "https://search.google.com/local/writereview?placeid=ChIJadfk1e_DwjsROwBuRkue0Z0",
+    "https://search.google.com/local/writereview?placeid=REPLACE_WITH_CLIENT_PLACE_ID",
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Classy+Royal+Pet+Grooming+%26+Aquarium+Kolte+Patil+Shop+no+A%2F8+Cheryl+Building+Near+City+Vista+Fountain+Road+Kharadi+Pune",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social links)
-  instagramUrl: "https://www.instagram.com/classyroyalpetgrooming?jplx=YzlmMWdoYWdrNHFr",
+  instagramUrl: "",
   facebookUrl: "",
   websiteUrl: "",
   googlePageUrl:
@@ -87,7 +87,22 @@ const CLIENT_CONFIG = {
     {
       label: "Nail & Ear Care",
       context:
-        "careful nail clipping, gentle ear cleaning and sanitary hygiene trims",
+        "careful nail clipping, ear cleaning, eye cleaning, teeth brushing / dental spray, paw massage and sanitary hygiene trims",
+    },
+    {
+      label: "Day Care & Boarding",
+      context:
+        "safe Dog & Cat Day Care (half/full day) and Boarding (night/week/month) with private suites, supervised playtimes and gourmet food options",
+    },
+    {
+      label: "Pool, Spa & De-shedding",
+      context:
+        "Dog Pool & Spa sessions and effective De-shedding treatments for both dogs and cats",
+    },
+    {
+      label: "At-Home & Mobile Van",
+      context:
+        "convenient At-Home grooming and Mobile Grooming Van service right at your doorstep in Kharadi Pune",
     },
     {
       label: "Groomer Vikas",
@@ -98,6 +113,11 @@ const CLIENT_CONFIG = {
       label: "Aquarium & Fish",
       context:
         "healthy ornamental fish, neat aquarium tanks and helpful tank maintenance services",
+    },
+    {
+      label: "Tank Maintenance",
+      context:
+        "neat aquarium tank setup, water quality care and regular tank maintenance services",
     },
     {
       label: "Pet Food & Accessories",
