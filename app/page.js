@@ -53,11 +53,11 @@ const CLIENT_CONFIG = {
   logoInitials: "CR",
   // TODO: yahan client ka asli Google write-review link / Place ID replace kar sakte hain
   googleReviewUrl:
-    "https://search.google.com/local/writereview?placeid=REPLACE_WITH_CLIENT_PLACE_ID",
+    "https://search.google.com/local/writereview?placeid=ChIJadfk1e_DwjsROwBuRkue0Z0",
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Classy+Royal+Pet+Grooming+%26+Aquarium+Kolte+Patil+Shop+no+A%2F8+Cheryl+Building+Near+City+Vista+Fountain+Road+Kharadi+Pune",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social links)
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/classyroyalpetgrooming?lqvp=YzlmMWdoYWdrNHFr",
   facebookUrl: "",
   websiteUrl: "",
   googlePageUrl:
