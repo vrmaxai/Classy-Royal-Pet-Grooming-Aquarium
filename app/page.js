@@ -59,7 +59,7 @@ const CLIENT_CONFIG = {
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social links)
   instagramUrl: "https://www.instagram.com/classyroyalpetgrooming?lqvp=YzlmMWdoYWdrNHFr",
   facebookUrl: "",
-  websiteUrl: "",
+  websiteUrl: "https://classyroyalpetgroomingaquarium.ynot-dev.co.in/",
   googlePageUrl:
     "https://www.google.com/maps/search/?api=1&query=Classy+Royal+Pet+Grooming+%26+Aquarium+Kharadi+Pune",
   agencyName: "VR Max AI",
