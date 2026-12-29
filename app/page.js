@@ -854,7 +854,7 @@ END:VCARD`;
                 aria-pressed={active}
                 className={`capsule-lang-btn ${active ? "active" : ""}`}
               >
-                {lang}
+                {lang === "HINGLISH" ? "HINDI" : lang}
               </button>
             );
           })}
