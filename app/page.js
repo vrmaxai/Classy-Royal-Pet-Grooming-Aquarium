@@ -59,7 +59,7 @@ const CLIENT_CONFIG = {
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Classy+Royal+Pet+Grooming+Kolte+Patil+Shop+no+A%2F8+Cheryl+Building+Near+City+Vista+Fountain+Road+Kharadi+Pune",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social links)
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/classyroyalpetgrooming?evlk=YzlmMWdoYWdrNHFr",
   facebookUrl: "",
   websiteUrl: "",
   googlePageUrl:
