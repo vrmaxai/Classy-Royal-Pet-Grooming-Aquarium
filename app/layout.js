@@ -1,12 +1,12 @@
 /* =====================================================================
-   ROOT LAYOUT — Classy Royal Pet Grooming & Aquarium (Kharadi, Pune)
-   Dog & Cat Grooming · Nail & Ear Care · Aquarium & Fish · Pet Supplies
+   ROOT LAYOUT — Classy Royal Pet Grooming (Kharadi, Pune)
+   Dog Grooming · Cat Grooming · Nail & Ear Care · Gentle Handling
    ===================================================================== */
 
 export const metadata = {
-  title: "Classy Royal Pet Grooming & Aquarium | AI Review Generator",
+  title: "Classy Royal Pet Grooming | AI Review Generator",
   description:
-    "Share your experience with Classy Royal Pet Grooming & Aquarium at Shop No. A/8, Cheryl Building, Kolte Patil, Near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune — gentle dog & cat grooming, bath & breed trims, nail & ear care, groomer Vikas, aquarium fish, tank maintenance and pet supplies.",
+    "Share your experience with Classy Royal Pet Grooming at Shop No. A/8, Cheryl Building, Kolte Patil, Near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune — gentle dog grooming, cat & kitten grooming, bath & breed trims, de-shedding, nail & ear care and patient handling by groomer Vikas.",
 };
 
 export default function RootLayout({ children }) {
