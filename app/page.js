@@ -18,6 +18,8 @@ const GALLERY_CANDIDATES = Array.from(
   (_, i) => `${GALLERY_FOLDER}/photo${i + 1}.${GALLERY_EXT}`
 );
 
+const RECENT_STORAGE_KEY = "classy_royal_pet_grooming_recent_v2";
+
 function probeImage(src) {
   return new Promise((resolve) => {
     try {
@@ -32,18 +34,18 @@ function probeImage(src) {
 }
 
 /* =====================================================================
-   CLIENT CONFIG — Classy Royal Pet Grooming & Aquarium (Kharadi, Pune)
+   CLIENT CONFIG — Classy Royal Pet Grooming (Kharadi, Pune)
    Address: Kolte Patil, Shop No. A/8, Cheryl Building, Near City Vista,
             Fountain Road, Downtown Rd, Kharadi, Pune, Maharashtra
    Phone: +91 90282 68282 · 5.0★ (467 Reviews) · Opens 9 AM
    ===================================================================== */
 const CLIENT_CONFIG = {
   clientId: "classy_royal_pet_grooming_pune_01",
-  businessName: "Classy Royal Pet Grooming & Aquarium",
-  subHeading: "Dog & Cat Grooming · Aquarium & Fish · Pet Supplies",
-  tagline: "PET GROOMING SALON, AQUARIUM & PET SUPPLIES IN KHARADI, PUNE",
+  businessName: "Classy Royal Pet Grooming",
+  subHeading: "Dog Grooming · Cat Grooming · Kharadi, Pune",
+  tagline: "DOG GROOMING & CAT GROOMING SALON IN KHARADI, PUNE",
   description:
-    "5.0-star rated pet grooming salon and aquarium at Shop No. A/8, Cheryl Building, Kolte Patil, near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune (opens 9 AM), known for gentle stress-free dog baths, drying, breed-style/hygiene trims, nail clipping, ear care, cat/kitten grooming, patient handling by groomer Vikas, aquarium fish, tank maintenance, pet food and accessories.",
+    "5.0-star rated dog grooming and cat grooming salon at Shop No. A/8, Cheryl Building, Kolte Patil, near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune (opens 9 AM), known for gentle stress-free dog baths, blow-drying, breed-style haircuts, hygiene trims, de-shedding, nail clipping, ear and eye cleaning, calm cat and kitten grooming, clean hygienic setup and patient handling by groomer Vikas.",
   city: "Kharadi, Pune, Maharashtra",
   fullAddress:
     "Kolte Patil, Shop No. A/8, Cheryl Building, Near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune, Maharashtra",
@@ -53,92 +55,37 @@ const CLIENT_CONFIG = {
   logoInitials: "CR",
   // TODO: yahan client ka asli Google write-review link / Place ID replace kar sakte hain
   googleReviewUrl:
-    "https://search.google.com/local/writereview?placeid=ChIJadfk1e_DwjsROwBuRkue0Z0",
+    "https://search.google.com/local/writereview?placeid=REPLACE_WITH_CLIENT_PLACE_ID",
   mapsDirectionUrl:
-    "https://www.google.com/maps/dir/?api=1&destination=Classy+Royal+Pet+Grooming+%26+Aquarium+Kolte+Patil+Shop+no+A%2F8+Cheryl+Building+Near+City+Vista+Fountain+Road+Kharadi+Pune",
+    "https://www.google.com/maps/dir/?api=1&destination=Classy+Royal+Pet+Grooming+Kolte+Patil+Shop+no+A%2F8+Cheryl+Building+Near+City+Vista+Fountain+Road+Kharadi+Pune",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | niche active social links)
-  instagramUrl: "https://www.instagram.com/classyroyalpetgrooming?lqvp=YzlmMWdoYWdrNHFr",
+  instagramUrl: "",
   facebookUrl: "",
-  websiteUrl: "https://classyroyalpetgroomingaquarium.ynot-dev.co.in/",
+  websiteUrl: "",
   googlePageUrl:
-    "https://www.google.com/maps/search/?api=1&query=Classy+Royal+Pet+Grooming+%26+Aquarium+Kharadi+Pune",
+    "https://www.google.com/maps/search/?api=1&query=Classy+Royal+Pet+Grooming+Kharadi+Pune",
   agencyName: "VR Max AI",
   agencyWhatsapp: "918700660097",
   agencyPhoneDisplay: "+91 87006 60097",
   customInstruction:
-    "You are an authentic pet parent in Kharadi, Pune writing an unscripted Google Maps review for Classy Royal Pet Grooming & Aquarium at Shop No. A/8, Cheryl Building, Kolte Patil, near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune. Write like a real human speaking straight from the heart about their gentle dog baths & breed-style trims, cat/kitten grooming, nail clipping & ear care, groomer Vikas's patient stress-free handling for nervous pets, clean hygienic setup, aquarium fish & tank maintenance, and pet food/accessories. Never use robotic or repetitive openings.",
-  // NOTE: chips ke labels classy-royal-pet-grooming/app/api/reviews/route.js ke CHIPS se bilkul exact same hain
+    "You are an authentic pet parent in Kharadi, Pune writing an unscripted Google Maps review for Classy Royal Pet Grooming at Shop No. A/8, Cheryl Building, Kolte Patil, near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune. Focus strictly on Dog Grooming and Cat Grooming (gentle baths, blow-drying, breed-style haircuts, hygiene trims, de-shedding, nail clipping, ear & eye cleaning, calm kitten/cat care, clean hygienic salon and patient handling by groomer Vikas). Strictly 20 to 50 words max. Never use robotic or repetitive openings.",
+  // NOTE: Sirf 2 buttons — classy-royal-pet-grooming/app/api/reviews/route.js ke CHIPS se 100% synced
   chips: [
     {
-      label: "All",
+      label: "Dog Grooming",
       context:
-        "overall pet grooming, cat/dog care, aquarium section, pet supplies and hygienic experience at Classy Royal Pet Grooming & Aquarium in Kharadi Pune",
+        "gentle, thorough dog grooming — routine bath, blow-drying, breed-style haircut, de-shedding, nail clipping, ear cleaning and hygiene trim",
     },
     {
-      label: "Bath & Breed Trim",
+      label: "Cat Grooming",
       context:
-        "routine baths, gentle blow-drying, breed-style haircuts and hygiene trims leaving pets fresh and fluffy",
-    },
-    {
-      label: "Cat & Kitten Grooming",
-      context:
-        "calm, gentle grooming tailored specifically for cats and kittens",
-    },
-    {
-      label: "Nail & Ear Care",
-      context:
-        "careful nail clipping, ear cleaning, eye cleaning, teeth brushing / dental spray, paw massage and sanitary hygiene trims",
-    },
-    {
-      label: "Day Care & Boarding",
-      context:
-        "safe Dog & Cat Day Care (half/full day) and Boarding (night/week/month) with private suites, supervised playtimes and gourmet food options",
-    },
-    {
-      label: "Pool, Spa & De-shedding",
-      context:
-        "Dog Pool & Spa sessions and effective De-shedding treatments for both dogs and cats",
-    },
-    {
-      label: "At-Home & Mobile Van",
-      context:
-        "convenient At-Home grooming and Mobile Grooming Van service right at your doorstep in Kharadi Pune",
-    },
-    {
-      label: "Groomer Vikas",
-      context:
-        "groomer Vikas and his patient handling, close attention to detail and gentle care for nervous pets",
-    },
-    {
-      label: "Aquarium & Fish",
-      context:
-        "healthy ornamental fish, neat aquarium tanks and helpful tank maintenance services",
-    },
-    {
-      label: "Tank Maintenance",
-      context:
-        "neat aquarium tank setup, water quality care and regular tank maintenance services",
-    },
-    {
-      label: "Pet Food & Accessories",
-      context:
-        "well-stocked pet food, treats, toys, leashes and everyday pet accessories",
-    },
-    {
-      label: "Clean & Stress-Free",
-      context:
-        "clean, hygienic salon setup with calm, stress-free handling for nervous or first-time pets",
-    },
-    {
-      label: "Kharadi Pune",
-      context:
-        "easy-to-reach Shop No. A/8, Cheryl Building, Kolte Patil near City Vista, Fountain Road, Kharadi, Pune",
+        "calm, stress-free cat and kitten grooming — gentle bath and dry, dry brushing, de-shedding, nail clipping, ear and eye cleaning and tidy hygiene trim",
     },
   ],
 };
 
 const MAP_EMBED_URL = `https://maps.google.com/maps?q=${encodeURIComponent(
-  "Classy Royal Pet Grooming & Aquarium, Kolte Patil, Cheryl Building, Near City Vista, Fountain Road, Kharadi, Pune, Maharashtra"
+  "Classy Royal Pet Grooming, Kolte Patil, Cheryl Building, Near City Vista, Fountain Road, Kharadi, Pune, Maharashtra"
 )}&t=&z=16&ie=UTF8&iwloc=B&output=embed`;
 
 const AGENCY_WA_LINK = `https://wa.me/${
@@ -291,7 +238,7 @@ export default function ClassyRoyalPetGroomingPage() {
   const [introFading, setIntroFading] = useState(false);
   const soundPlayedRef = useRef(false);
 
-  const [selectedLabels, setSelectedLabels] = useState(["All"]);
+  const [selectedLabels, setSelectedLabels] = useState(["Dog Grooming"]);
   const firstRunRef = useRef(true);
   const [language, setLanguage] = useState("ENGLISH");
   const [reviewDraft, setReviewDraft] = useState("");
@@ -316,6 +263,18 @@ export default function ClassyRoyalPetGroomingPage() {
   const { displayText, isTyping } = useTypewriter(reviewDraft);
 
   useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(RECENT_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed)) {
+          recentLengthsRef.current = parsed.slice(-15);
+        }
+      }
+    } catch {
+      // Ignore storage read errors
+    }
+
     setMounted(true);
 
     return () => {
@@ -324,7 +283,7 @@ export default function ClassyRoyalPetGroomingPage() {
     };
   }, []);
 
-  // Opening-only 2.1-Second Royal Crown, Paw & Aquarium Bubble Intro
+  // Opening-only 2.1-Second Royal Crown & Paw Grooming Intro
   useEffect(() => {
     if (!mounted) return;
 
@@ -470,10 +429,18 @@ export default function ClassyRoyalPetGroomingPage() {
       if (requestId !== requestIdRef.current) return;
 
       if (data.meta) {
-        recentLengthsRef.current = [
-          ...recentLengthsRef.current,
-          data.meta,
-        ].slice(-6);
+        const updatedRecent = [...recentLengthsRef.current, data.meta].slice(
+          -15
+        );
+        recentLengthsRef.current = updatedRecent;
+        try {
+          window.localStorage.setItem(
+            RECENT_STORAGE_KEY,
+            JSON.stringify(updatedRecent)
+          );
+        } catch {
+          // Ignore storage write errors
+        }
       }
 
       setReviewDraft(data.review.trim());
@@ -481,16 +448,9 @@ export default function ClassyRoyalPetGroomingPage() {
       if (err.name === "AbortError") return;
 
       if (requestId === requestIdRef.current) {
-        const focusLabel = labels[0] || "All";
-        const isHinglish = lang === "HINGLISH";
-        const fallbackText = isHinglish
-          ? focusLabel === "All"
-            ? "kharadi pune me Classy Royal Pet Grooming & Aquarium par bahut achhi aur hygienic service mili, groomer Vikas ne bade pyaar se handle kiya."
-            : `kharadi pune me Classy Royal Pet Grooming & Aquarium par ${focusLabel.toLowerCase()} ka experience bahut achha raha, salon clean hai aur handling kaafi gentle thi.`
-          : focusLabel === "All"
-            ? "Visited Classy Royal Pet Grooming & Aquarium in Kharadi Pune, clean hygienic setup, patient handling by Vikas and great aquarium supplies."
-            : `Visited Classy Royal Pet Grooming & Aquarium in Kharadi Pune for ${focusLabel.toLowerCase()}, clean setup, gentle stress-free care and wonderful attention to detail.`;
-        setReviewDraft(fallbackText);
+        setError(
+          err.message || "Unable to generate a review draft. Please tap Rewrite."
+        );
       }
     } finally {
       if (requestId === requestIdRef.current) {
@@ -608,7 +568,7 @@ END:VCARD`;
   return (
     <main className="soft-luxury-viewport">
       {/* =========================================
-          OPENING-ONLY 2.1-SECOND ROYAL PAW CREST & AQUARIUM BUBBLE INTRO
+          OPENING-ONLY 2.1-SECOND ROYAL PAW CREST INTRO
           ========================================= */}
       {showIntro && (
         <div
@@ -629,7 +589,7 @@ END:VCARD`;
               <span className="pet-halo ring-1"></span>
               <span className="pet-halo ring-2"></span>
 
-              {/* 3D Royal Crown + Cute Paw Print + Aquarium Bubbles */}
+              {/* 3D Royal Crown + Cute Paw Print + Grooming Sparkles */}
               <div className="pet-svg-model">
                 <svg viewBox="0 0 248 180" width="230" height="168" fill="none">
                   <defs>
@@ -703,7 +663,7 @@ END:VCARD`;
                   <circle cx="132" cy="76" r="8.5" fill="url(#petGold3d)" />
                   <circle cx="149" cy="88" r="8" fill="url(#petGold3d)" />
 
-                  {/* Aquarium Bubbles */}
+                  {/* Soft Grooming Sparkles */}
                   <circle
                     className="pet-bubble b-1"
                     cx="56"
@@ -744,7 +704,7 @@ END:VCARD`;
               <p className="pet-intro-brand">{CLIENT_CONFIG.businessName}</p>
               <div className="pet-intro-pill">
                 <span className="pet-pill-dot"></span>
-                <span>PET GROOMING • AQUARIUM • KHARADI PUNE</span>
+                <span>DOG GROOMING • CAT GROOMING • KHARADI PUNE</span>
               </div>
             </div>
           </div>
@@ -1223,17 +1183,17 @@ END:VCARD`;
             ========================================= */}
         <section
           className="cafe-gallery-section"
-          aria-label="Classy Royal Pet Grooming & Aquarium gallery"
+          aria-label="Classy Royal Pet Grooming gallery"
         >
           <div className="gallery-heading">
             <span className="gallery-eyebrow">
               CLASSY ROYAL • KHARADI, PUNE
             </span>
 
-            <h2 className="gallery-title">Explore Grooming &amp; Aquarium</h2>
+            <h2 className="gallery-title">Explore Dog &amp; Cat Grooming</h2>
 
             <p className="gallery-subtitle">
-              Dog &amp; cat grooming, nail &amp; ear care, fish tanks &amp; pet supplies
+              Gentle dog baths, breed trims, cat &amp; kitten grooming and hygiene care
             </p>
           </div>
 
@@ -1429,7 +1389,7 @@ END:VCARD`;
         @import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 
         /* =========================================
-           CLASSY ROYAL PET GROOMING & AQUARIUM — KHARADI, PUNE
+           CLASSY ROYAL PET GROOMING — KHARADI, PUNE
            WARM CHAMPAGNE-CREAM (#f8f1ea) + ROYAL MAROON (#7a1c2e) + ANTIQUE GOLD (#c9993f)
            ========================================= */
 
@@ -1459,7 +1419,7 @@ END:VCARD`;
         }
 
         /* =========================================
-           PREMIUM GPU-SAFE ANIMATED BACKGROUND
+           2.1-SECOND ROYAL PAW CREST INTRO
            ========================================= */
 
         .bg-ambient-layer {
