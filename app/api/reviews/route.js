@@ -15,65 +15,66 @@ const HISTORY_SIZE = 120;               // Server memory: pichhle 120 reviews tr
 const RECENT_WINDOW = 25;               // Lagatar 25-50 reviews me pattern repeat nahi hoga
 
 /* =====================================================================
-   BUSINESS PACK  (Client: Classy Royal Pet Grooming & Aquarium, Kharadi, Pune)
+   BUSINESS PACK  (Client: Classy Royal Pet Grooming — Kharadi, Pune)
    Verified Address: Shop No. A/8, Cheryl Building, Kolte Patil,
                      Near City Vista, Fountain Road, Downtown Rd,
                      Ashoka Nagar, Kharadi, Pune, Maharashtra 411014
    Verified Phone: +91 90282 68282 | Rating: 5.0★ (467 Reviews) | 7+ Years Exp
    Timings: Mon–Sun 9:00 AM – 9:00 PM | Key Groomer Mentioned: Vikas
-   Service Modes (from Official Website):
-   - Grooming Center · At Home · Mobile Grooming Van
-   Dog Services (from Official Website):
-   - Packages (Basic, Standard, Full Grooming, Premium Spa): Full body haircut,
-     hygiene haircut, nail clipping, teeth brushing/dental spray, ear cleaning,
-     combing/brushing, paw massage & perfume
-   - Individual: Haircut (Small/Medium/Large/XL), Nail Trimming, Pool & Spa,
-     Ear Cleaning, Bath & Dry, De-shedding
-   - Day Care (Half/Full Day): Trained staff, supervised playtime, indoor/outdoor
-     play areas, senior dog & puppy daycare (small breeds only)
-   - Boarding (Night/Week/Month): Supervised playtimes, individualized care,
-     private suites & gourmet food options
-   Cat Services (from Official Website):
-   - Packages (Basic, Standard, Premium Spa, Express Hygiene, De-shedding):
-     Dry brushing, nail clipping, ear cleaning & eye cleaning
-   - Individual: Grooming, Bath & Dry, Nail Clipping, De-shedding
-   - Day Care (Half/Full Day) & Boarding (Night/Week/Month): Private suites,
-     supervised playtimes & gourmet food options
-   Aquarium & Pet Supplies:
-   - Ornamental fish, tanks, aquarium setup, tank maintenance, pet food & accessories
+   100% Verified Core Categories (Strictly 2 Services Only):
+   1. Cat Grooming:
+      - Calm & gentle cat and kitten grooming
+      - Bath & blow-drying, dry brushing, de-shedding, hygiene trim
+      - Careful nail clipping, ear cleaning & eye cleaning
+   2. Dog Grooming:
+      - Routine baths, gentle blow-drying, full body & breed-style haircuts
+      - Hygiene trims, de-shedding, combing & brushing
+      - Nail clipping, ear cleaning, teeth brushing / dental spray & paw massage
    ===================================================================== */
 const OWNER_NAME = process.env.OWNER_NAME || 'Vikas';
-const SHOP_WORD = 'pet grooming salon, boarding & daycare, aquarium and pet supply store';
-const PRODUCT_WORD = 'dog or cat grooming, bath & dry, de-shedding, dog pool & spa, nail/ear/eye care, day care, boarding, aquarium fish & tank maintenance or pet food and accessories';
+const SHOP_WORD = 'pet grooming salon';
+const PRODUCT_WORD = 'cat grooming or dog grooming (bath, drying, haircut, breed trim, hygiene trim, de-shedding, nail clipping, ear & eye cleaning, brushing and gentle care)';
 
-// Verified Service & Category groups (MODEL_SERIES):
+// Verified Service & Category Groups — Strictly Cat Grooming & Dog Grooming
 const MODEL_SERIES = [
-  { n: 'dog grooming|bath|drying|haircut|breed trim|hygiene trim|spa|paw massage|teeth', w: 10, variants: [['Dog Full Grooming & Spa Package', 5], ['Dog Bath, Dry & Haircut', 4]] },
-  { n: 'cat|kitten|cat grooming|eye cleaning|express hygiene',                           w: 9,  variants: [['Gentle Cat & Kitten Grooming', 5], ['Cat Express Hygiene & De-shedding', 4]] },
-  { n: 'de-shedding|deshedding|nail|ear|paw|dental|teeth|pool',                          w: 9,  variants: [['De-shedding & Nail/Ear Care', 5], ['Dog Pool & Spa Session', 4]] },
-  { n: 'day care|daycare|boarding|private suite|playtime|puppy|senior dog',              w: 9,  variants: [['Pet Day Care (Half/Full Day)', 5], ['Private Suite Pet Boarding', 5]] },
-  { n: 'mobile|at home|grooming van|home service',                                       w: 8,  variants: [['At-Home & Mobile Grooming Van', 5]] },
-  { n: 'aquarium|fish|tank|pet food|accessories',                                        w: 8,  variants: [['Aquarium Fish & Tank Maintenance', 5], ['Pet Food & Daily Accessories', 4]] },
+  {
+    n: 'cat|kitten|cat grooming|eye cleaning|cat bath|cat hygiene|cat deshedding',
+    w: 10,
+    variants: [
+      ['Gentle Cat & Kitten Grooming', 5],
+      ['Cat Bath, Brushing & De-shedding', 5],
+      ['Cat Nail Clipping, Ear & Eye Cleaning', 4],
+    ],
+  },
+  {
+    n: 'dog|puppy|dog grooming|bath|drying|haircut|breed trim|hygiene trim|paw massage|teeth',
+    w: 10,
+    variants: [
+      ['Dog Full Grooming & Breed-Style Haircut', 5],
+      ['Dog Bath, Blow-Dry & Hygiene Trim', 5],
+      ['Dog Nail Clipping, Ear Care & De-shedding', 4],
+    ],
+  },
 ];
 
-// Dedicated Local SEO Keywords covering Kharadi, Fountain Road, City Vista, Downtown Rd & Pune
+// Dedicated Local SEO Keywords — Strictly Cat Grooming & Dog Grooming in Kharadi, Pune
 const SEO_KEYWORDS = [
   'best pet grooming in Kharadi Pune',
-  'Classy Royal Pet Grooming and Aquarium Pune',
+  'Classy Royal Pet Grooming Kharadi Pune',
   'dog grooming salon near City Vista Kharadi',
   'cat and kitten grooming in Kharadi Pune',
-  'pet salon on Fountain Road Downtown Rd Kharadi',
-  'aquarium and fish shop in Kharadi Pune',
-  'pet food and accessories store in Kharadi',
-  'aquarium tank maintenance in Kharadi Pune',
-  'nail clipping and ear care for dogs in Kharadi',
+  'cat grooming salon on Fountain Road Kharadi',
+  'dog bath and breed trim in Kharadi Pune',
   'gentle pet groomer near Kolte Patil Kharadi',
+  'nail clipping and ear care for dogs in Kharadi',
+  'calm cat grooming near Downtown Rd Kharadi',
   'top rated pet grooming salon in Pune Maharashtra',
-  'dog bath and hygiene trim in Kharadi Pune',
-  'stress free grooming for nervous pets in Pune',
-  'trusted pet shop and aquarium in Kharadi Pune',
-  'best pet groomer in Pune 467 reviews',
-  'at home pet grooming option in Kharadi Pune',
+  'dog haircut and hygiene trim in Kharadi Pune',
+  'stress free cat and dog grooming in Pune',
+  'trusted dog and cat grooming salon in Kharadi',
+  'best cat and dog groomer in Kharadi Pune',
+  'clean pet grooming salon in Ashoka Nagar Kharadi',
+  'dog and cat de-shedding in Kharadi Pune',
 ];
 
 const KEYWORD_PLACEMENTS = [
@@ -83,253 +84,244 @@ const KEYWORD_PLACEMENTS = [
   'wherever it blends most naturally into a sentence',
 ];
 
-// Topics: id, prompt text, aur check regex — 100% verified from profile
+// Topics — Strictly Cat Grooming, Dog Grooming & Salon Quality
 const TOPICS = {
-  location: {
-    id: 'location',
-    text: 'the convenient Kharadi Pune location: easy to spot at Shop No. A/8, Cheryl Building (Kolte Patil) near City Vista on Fountain Road / Downtown Rd, Kharadi, Pune',
-    must: /kharadi|pune|city vista|fountain road|downtown|kolte patil|cheryl|maharashtra|location|salon|shop/i,
+  cat_grooming: {
+    id: 'cat_grooming',
+    text: 'calm and gentle cat and kitten grooming: patient handling that keeps cats relaxed through bathing, gentle drying, brushing and neat trimming',
+    must: /cat|cats|kitten|kittens|calm|gentle|groom|grooming|clean/i,
+  },
+  cat_hygiene_deshedding: {
+    id: 'cat_hygiene_deshedding',
+    text: 'careful cat hygiene care and de-shedding: dry brushing, de-shedding, nail clipping, ear cleaning and gentle eye cleaning without stressing the cat',
+    must: /cat|cats|kitten|kittens|nail|ear|eye|brush|brushing|de-shedding|deshedding|hygiene|coat|fur/i,
   },
   dog_grooming: {
     id: 'dog_grooming',
-    text: 'routine baths, blow-drying, breed-style haircuts and hygiene trims: leaves dogs super clean, soft, fluffy and smelling fresh',
-    must: /bath|drying|haircut|trim|breed|groom|grooming|clean|fluffy|soft|fresh|dog/i,
+    text: 'routine dog baths, gentle blow-drying, breed-style haircuts and hygiene trims: leaves dogs super clean, soft, fluffy and smelling fresh',
+    must: /dog|dogs|pup|puppy|bath|drying|haircut|trim|breed|groom|grooming|clean|fluffy|soft|fresh/i,
   },
-  cat_grooming: {
-    id: 'cat_grooming',
-    text: 'calm and gentle cat and kitten grooming: patient handling that keeps felines relaxed while getting neatly cleaned and trimmed',
-    must: /cat|cats|kitten|kittens|calm|gentle|groom|grooming|clean/i,
-  },
-  nail_ear_care: {
-    id: 'nail_ear_care',
-    text: 'careful nail clipping, ear cleaning, eye cleaning (for cats), teeth brushing / dental spray, paw massage and hygiene trims',
-    must: /nail|nails|clipping|ear|ears|eye|teeth|dental|paw|massage|hygiene|care|gentle|neat/i,
-  },
-  daycare_boarding: {
-    id: 'daycare_boarding',
-    text: 'safe dog and cat Day Care (half/full day) and Boarding (night/week/month): private suites, supervised indoor/outdoor playtimes, individualized care and gourmet food options',
-    must: /day care|daycare|boarding|suite|playtime|stay|overnight|puppy|senior|supervised|food/i,
-  },
-  pool_deshedding: {
-    id: 'pool_deshedding',
-    text: 'refreshing Dog Pool & Spa and De-shedding sessions for both dogs and cats that keep coats light, clean and tangle-free',
-    must: /pool|spa|de-shedding|deshedding|shed|coat|fur|refreshing|bath/i,
-  },
-  mobile_home_service: {
-    id: 'mobile_home_service',
-    text: 'flexible service modes: Grooming Center visit, At-Home grooming, and convenient Mobile Grooming Van across Kharadi Pune',
-    must: /at home|at-home|mobile|van|home|center|convenient|doorstep/i,
+  dog_nail_ear_care: {
+    id: 'dog_nail_ear_care',
+    text: 'careful dog nail clipping, ear cleaning, teeth brushing, paw massage, de-shedding and sanitary hygiene trims done patiently',
+    must: /dog|dogs|pup|puppy|nail|nails|clipping|ear|ears|teeth|dental|paw|massage|de-shedding|deshedding|hygiene|care|gentle/i,
   },
   vikas_patient_handling: {
     id: 'vikas_patient_handling',
-    text: 'patient, stress-free handling and groomer Vikas: close attention to detail and reassuring care especially for nervous or first-time pets',
+    text: 'patient, stress-free handling by groomer Vikas: close attention to detail and reassuring care especially for nervous or first-time dogs and cats',
     must: /vikas|groomer|patient|gentle|stress-free|stress free|nervous|first-time|first time|detail|handle|handling|staff/i,
-  },
-  aquarium_tanks: {
-    id: 'aquarium_tanks',
-    text: 'aquarium section, ornamental fish and tank maintenance: healthy fish, neat tanks and helpful aquarium maintenance advice alongside grooming',
-    must: /aquarium|fish|tank|tanks|maintenance|water|clean|setup/i,
-  },
-  pet_food_accessories: {
-    id: 'pet_food_accessories',
-    text: 'pet food and daily accessories under one roof: handy selection of quality pet food, treats, toys, collars and everyday supplies',
-    must: /food|pet food|accessories|treats|toys|collar|leash|supplies|shop|store/i,
   },
   clean_hygienic_setup: {
     id: 'clean_hygienic_setup',
-    text: 'clean, hygienic salon atmosphere: well-maintained grooming tables, tidy setup and comfortable environment for both pets and pet parents',
-    must: /clean|hygien|neat|tidy|setup|atmosphere|comfortable|safe|maintained/i,
+    text: 'clean, hygienic grooming salon atmosphere: well-maintained grooming tables, tidy setup and comfortable space for dogs, cats and pet parents',
+    must: /clean|hygien|neat|tidy|setup|atmosphere|comfortable|safe|maintained|salon/i,
+  },
+  location: {
+    id: 'location',
+    text: 'the convenient Kharadi Pune location: easy to reach at Shop No. A/8, Cheryl Building (Kolte Patil) near City Vista on Fountain Road / Downtown Rd, Kharadi, Pune',
+    must: /kharadi|pune|city vista|fountain road|downtown|kolte patil|cheryl|maharashtra|location|salon/i,
   },
   repeat: {
     id: 'repeat',
-    text: 'trusted regular pet salon in Kharadi Pune: our pet comes here happily every time and we gladly recommend them to other pet parents',
+    text: 'trusted regular cat and dog grooming salon in Kharadi Pune: our pet walks in happily every time and we gladly recommend them to other pet parents',
     must: /again|regular|always|often|repeat|recommend|trust|trusted|pet parents|happy/i,
   },
 };
 
-// Frontend classy-royal-pet-grooming/app/page.js ke exact short chip labels
+// Strictly 2 Frontend Buttons (CHIPS): 1. Cat Grooming · 2. Dog Grooming
+// Each button automatically rotates through ALL sub-categories, personas, openers & flows with zero pattern repetition
 const CHIPS = {
-  'All': {
-    id: 'chip_all',
-    text: 'overall pet grooming, cat/dog care, aquarium section, pet supplies and hygienic experience at Classy Royal Pet Grooming & Aquarium in Kharadi Pune',
-    must: /groom|grooming|dog|cat|aquarium|fish|vikas|clean|hygien|kharadi|pune|pet/i,
-  },
-  'Bath & Breed Trim': {
-    id: 'chip_bath_trim',
-    text: 'routine baths, gentle blow-drying, breed-style haircuts and hygiene trims leaving pets fresh and fluffy',
-    must: /bath|drying|haircut|trim|breed|fluffy|soft|fresh|groom/i,
-    forbid: /aquarium|fish|tank|cat food|kitten/i,
-    strictRule: 'Focus strictly on routine baths, drying, breed-style haircuts and hygiene trims. Do NOT mention aquarium fish or tanks.',
-    personas: [
-      'a dog parent in Kharadi Pune who brought their pup for a bath, blow-dry and breed-style trim, delighted with how soft and happy the dog came out',
-    ],
-    buyerLines: ['You brought your dog for a bath, drying and breed-style trim here.'],
-    openers: ['start with bringing your dog for a bath and trim at Classy Royal Pet Grooming in Kharadi'],
-    middleFlows: ['highlight the neat breed-style haircut, gentle blow-drying and clean fresh coat that looked adorable afterward'],
-    seoKeywords: ['dog bath and hygiene trim in Kharadi Pune', 'best pet grooming in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune'],
-  },
-  'Cat & Kitten Grooming': {
+  'Cat Grooming': {
     id: 'chip_cat_grooming',
-    text: 'calm, gentle grooming tailored specifically for cats and kittens',
-    must: /cat|cats|kitten|kittens|calm|gentle|groom/i,
-    forbid: /aquarium|fish|tank/i,
-    strictRule: 'Focus strictly on Cat and Kitten grooming. Do NOT mention aquarium fish or tanks.',
-    personas: [
-      'a cat parent in Pune relieved to find patient, calm cat and kitten grooming in Kharadi without stressing their pet',
+    seriesIndex: 0,
+    text: 'calm, gentle cat and kitten grooming including bath, drying, brushing, de-shedding, nail clipping, ear cleaning, eye cleaning and hygiene trims',
+    must: /cat|cats|kitten|kittens|calm|gentle|groom|grooming|bath|brush|nail|ear|eye|de-shedding|deshedding/i,
+    forbid: /\b(dog|dogs|pup|puppy|puppies|doggy)\b/i,
+    strictRule: 'Focus strictly on Cat and Kitten Grooming (calm handling, bath, gentle drying, brushing, de-shedding, nail clipping, ear & eye cleaning, hygiene trim). Do NOT mention dogs or puppies.',
+    // Auto-rotating Cat Grooming sub-categories so every review highlights a different angle
+    subTopics: [
+      {
+        id: 'cat_bath_dry',
+        text: 'gentle cat bath and low-stress blow-drying that leaves the coat super soft, fresh and fluffy without scaring the cat',
+        must: /cat|cats|kitten|kittens|bath|dry|drying|soft|fresh|fluffy|groom/i,
+      },
+      {
+        id: 'cat_brushing_deshedding',
+        text: 'thorough cat dry brushing, de-matting and de-shedding that keeps fur light, neat and tangle-free',
+        must: /cat|cats|kitten|kittens|brush|brushing|de-shedding|deshedding|fur|coat|tangle|shed/i,
+      },
+      {
+        id: 'cat_nail_ear_eye',
+        text: 'careful cat nail clipping, ear cleaning and gentle eye cleaning done patiently with zero rush',
+        must: /cat|cats|kitten|kittens|nail|nails|clipping|ear|ears|eye|eyes|clean|gentle/i,
+      },
+      {
+        id: 'cat_hygiene_trim',
+        text: 'neat sanitary hygiene trim and coat tidying tailored specifically for cats and kittens',
+        must: /cat|cats|kitten|kittens|hygiene|trim|trimming|neat|tidy|clean|groom/i,
+      },
+      {
+        id: 'cat_vikas_patient',
+        text: 'calm, patient handling by groomer Vikas who keeps nervous or first-time cats and kittens completely relaxed',
+        must: /cat|cats|kitten|kittens|vikas|patient|calm|gentle|nervous|stress-free|stress free|handle|handling/i,
+      },
+      {
+        id: 'cat_hygienic_salon',
+        text: 'clean, quiet and hygienic grooming setup near City Vista Kharadi that makes cats feel safe and comfortable',
+        must: /cat|cats|kitten|kittens|clean|hygien|quiet|safe|comfortable|kharadi|salon/i,
+      },
     ],
-    buyerLines: ['You booked a gentle grooming session for your cat / kitten here.'],
-    openers: ['start with getting your cat or kitten groomed at Classy Royal Pet Grooming in Kharadi'],
-    middleFlows: ['mention how patiently and calmly they handled your cat through the bath, drying and neat trim'],
-    seoKeywords: ['cat and kitten grooming in Kharadi Pune', 'best pet grooming in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune'],
-  },
-  'Nail & Ear Care': {
-    id: 'chip_nail_ear',
-    text: 'careful nail clipping, ear cleaning, eye cleaning, teeth brushing / dental spray, paw massage and sanitary hygiene trims',
-    must: /nail|nails|clipping|ear|ears|eye|teeth|dental|paw|hygiene/i,
-    forbid: /aquarium|fish|tank/i,
-    strictRule: 'Focus strictly on Nail Clipping, Ear/Eye Care, Dental Spray/Teeth Brushing, Paw Massage and Hygiene Trims. Do NOT mention aquarium fish or tanks.',
     personas: [
-      'a pet parent in Kharadi impressed by how gently nail clipping, ear cleaning, teeth brushing and paw hygiene trims were done',
+      { id: 'cat_upper_kharadi', cls: 'upper', text: 'a cat parent in Kharadi Pune relieved to find calm, patient cat and kitten grooming without stressing their pet' },
+      { id: 'cat_upper_persian', cls: 'upper', text: 'a long-haired cat owner near City Vista Kharadi happy with how tangle-free, soft and fresh the coat looked after brushing and de-shedding' },
+      { id: 'cat_middle_kitten', cls: 'middle', text: 'a first-time kitten parent near Kolte Patil Kharadi grateful for gentle nail clipping, ear and eye cleaning without any fuss' },
+      { id: 'cat_middle_regular', cls: 'middle', text: 'a regular cat owner from Fountain Road Pune who trusts Classy Royal Pet Grooming for clean, stress-free hygiene trims' },
+      { id: 'cat_mass_local', cls: 'mass', text: 'a local cat owner in Ashoka Nagar Kharadi, speaks plain and natural, short sentences, casual everyday tone' },
+      { id: 'cat_mass_blunt', cls: 'mass', text: 'a straightforward no-nonsense cat parent, few words, says only what stood out about calm handling and clean grooming' },
     ],
-    buyerLines: ['You visited for nail clipping, ear cleaning and hygiene trimming.'],
-    openers: ['start with how gently and neatly they handled nail clipping and ear care for your pet'],
-    middleFlows: ['highlight the careful attention to paws, ears, teeth and sanitary hygiene without making the pet anxious'],
-    seoKeywords: ['nail clipping and ear care for dogs in Kharadi', 'best pet grooming in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune'],
+    buyerLines: [
+      'You booked a gentle bath and blow-dry session for your cat at Classy Royal Pet Grooming in Kharadi.',
+      'You brought your kitten for calm brushing, nail clipping, ear/eye care and hygiene grooming here.',
+      'You visited Classy Royal Pet Grooming in Kharadi Pune for your cat’s de-shedding and coat brushing.',
+      'You brought your nervous cat here for a sanitary hygiene trim and gentle cleaning.',
+      'You visit this Kharadi salon regularly to keep your cat clean, soft and tangle-free.',
+    ],
+    openers: [
+      'start with getting your cat or kitten groomed at Classy Royal Pet Grooming in Kharadi',
+      'start with how calm, patient and stress-free the cat grooming session felt',
+      'start with how soft, clean and relaxed your cat came out after grooming',
+      'start with finding a genuinely gentle cat groomer near City Vista on Fountain Road, Kharadi',
+      'start with how neatly the nail clipping, ear/eye care or de-shedding was handled for your cat',
+      'start in the middle of a thought, casually',
+      'start with your plain verdict about their cat grooming in your own words',
+    ],
+    middleFlows: [
+      'mention how patiently and calmly groomer Vikas handled your cat through the bath, gentle drying and neat hygiene trim',
+      'highlight the careful nail clipping, ear and eye cleaning done without making your cat anxious',
+      'mention the gentle dry brushing and de-shedding that removed loose fur and left the coat super soft',
+      'describe the clean, quiet and hygienic grooming setup that kept your cat comfortable from start to finish',
+      'talk about how easy it is to reach their salon near Kolte Patil / City Vista on Fountain Road, Kharadi',
+    ],
+    seoKeywords: [
+      'cat and kitten grooming in Kharadi Pune',
+      'cat grooming salon on Fountain Road Kharadi',
+      'calm cat grooming near Downtown Rd Kharadi',
+      'Classy Royal Pet Grooming Kharadi Pune',
+      'best pet grooming in Kharadi Pune',
+      'gentle pet groomer near Kolte Patil Kharadi',
+      'clean pet grooming salon in Ashoka Nagar Kharadi',
+      'stress free cat and dog grooming in Pune',
+    ],
   },
-  'Day Care & Boarding': {
-    id: 'chip_daycare_boarding',
-    text: 'safe Dog & Cat Day Care (half/full day) and Boarding (night/week/month) with private suites, supervised playtimes and gourmet food options',
-    must: /day care|daycare|boarding|suite|playtime|stay|overnight|supervised/i,
-    forbid: /aquarium|fish|tank/i,
-    strictRule: 'Focus strictly on Dog & Cat Day Care and Boarding (private suites, supervised playtimes, individualized care, gourmet food options). Do NOT mention aquarium fish or tanks.',
+  'Dog Grooming': {
+    id: 'chip_dog_grooming',
+    seriesIndex: 1,
+    text: 'gentle dog and puppy grooming including routine baths, blow-drying, breed-style haircuts, hygiene trims, de-shedding, nail clipping, ear cleaning, teeth brushing and paw massage',
+    must: /dog|dogs|pup|puppy|bath|drying|haircut|trim|breed|groom|grooming|nail|ear|paw|de-shedding|deshedding|fluffy|coat/i,
+    forbid: /\b(cat|cats|kitten|kittens|feline)\b/i,
+    strictRule: 'Focus strictly on Dog and Puppy Grooming (baths, blow-drying, breed-style haircuts, hygiene trims, de-shedding, nail clipping, ear cleaning, teeth brushing, paw massage). Do NOT mention cats or kittens.',
+    // Auto-rotating Dog Grooming sub-categories so every review highlights a different angle
+    subTopics: [
+      {
+        id: 'dog_bath_dry',
+        text: 'refreshing dog bath and gentle blow-drying that leaves dogs super clean, soft, fluffy and smelling great',
+        must: /dog|dogs|pup|puppy|bath|dry|drying|fluffy|soft|fresh|clean/i,
+      },
+      {
+        id: 'dog_breed_haircut',
+        text: 'neat full-body dog haircut and breed-style trim that looks tidy, even and adorable',
+        must: /dog|dogs|pup|puppy|haircut|trim|breed|cut|neat|groom/i,
+      },
+      {
+        id: 'dog_hygiene_deshedding',
+        text: 'effective dog de-shedding, thorough combing/brushing and sanitary hygiene trim to keep the coat light and clean',
+        must: /dog|dogs|pup|puppy|de-shedding|deshedding|brush|brushing|hygiene|trim|coat|fur/i,
+      },
+      {
+        id: 'dog_nail_ear_paw_teeth',
+        text: 'careful dog nail clipping, ear cleaning, teeth brushing / dental spray and gentle paw massage without rushing',
+        must: /dog|dogs|pup|puppy|nail|nails|clipping|ear|ears|teeth|dental|paw|massage/i,
+      },
+      {
+        id: 'dog_vikas_patient',
+        text: 'patient, reassuring handling by groomer Vikas who keeps nervous, energetic or first-time dogs completely comfortable',
+        must: /dog|dogs|pup|puppy|vikas|patient|gentle|nervous|stress-free|stress free|handle|handling/i,
+      },
+      {
+        id: 'dog_hygienic_salon',
+        text: 'clean, hygienic grooming tables and well-kept salon setup near City Vista Kharadi where dogs walk in happily',
+        must: /dog|dogs|pup|puppy|clean|hygien|tidy|setup|salon|kharadi/i,
+      },
+    ],
     personas: [
-      'a pet parent in Kharadi Pune who left their dog or cat for day care / boarding and loved the private suites, supervised playtime and attentive updates',
+      { id: 'dog_upper_kharadi', cls: 'upper', text: 'a dog parent in Kharadi Pune who brought their pup for a bath, blow-dry and breed-style haircut, delighted with how soft and happy the dog came out' },
+      { id: 'dog_upper_fluffy', cls: 'upper', text: 'a dog owner near City Vista Kharadi impressed by the neat de-shedding, combing and fresh coat finish' },
+      { id: 'dog_middle_puppy', cls: 'middle', text: 'a first-time puppy parent near Kolte Patil Kharadi grateful for groomer Vikas’s patience during nail clipping, ear care and hygiene trimming' },
+      { id: 'dog_middle_regular', cls: 'middle', text: 'a regular dog parent from Fountain Road Pune who loves the clean setup, teeth/paw care and consistent grooming quality every visit' },
+      { id: 'dog_mass_local', cls: 'mass', text: 'a local dog owner from Ashoka Nagar Kharadi, speaks plain and natural, short sentences, casual everyday tone' },
+      { id: 'dog_mass_blunt', cls: 'mass', text: 'a straightforward no-nonsense dog parent, few words, says only what stood out about cleanliness, gentle handling and neat trim' },
     ],
-    buyerLines: ['You booked Day Care / Boarding for your pet at Classy Royal Kharadi.'],
-    openers: ['start with using Day Care or Boarding at Classy Royal Pet Grooming & Aquarium in Kharadi'],
-    middleFlows: ['highlight the trained staff, supervised indoor/outdoor playtimes, clean private suites and individualized care'],
-    seoKeywords: ['best pet grooming in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune', 'trusted pet shop and aquarium in Kharadi Pune'],
-  },
-  'Pool, Spa & De-shedding': {
-    id: 'chip_pool_deshedding',
-    text: 'Dog Pool & Spa sessions and effective De-shedding treatments for both dogs and cats',
-    must: /pool|spa|de-shedding|deshedding|shed|coat|fur/i,
-    forbid: /aquarium|fish|tank/i,
-    strictRule: 'Focus strictly on Dog Pool & Spa and De-shedding treatments. Do NOT mention aquarium fish or tanks.',
-    personas: [
-      'a dog parent in Kharadi Pune whose pet had a blast at the Pool & Spa and left noticeably lighter after the de-shedding session',
+    buyerLines: [
+      'You brought your dog for a bath, blow-dry and breed-style haircut at Classy Royal Pet Grooming.',
+      'You booked full dog grooming with nail clipping, ear cleaning, teeth brushing and paw massage in Kharadi.',
+      'You visited Classy Royal Pet Grooming in Kharadi Pune for your dog’s de-shedding and hygiene trim.',
+      'You brought your nervous puppy for their first calm bath and gentle grooming session here.',
+      'You bring your dog here regularly for routine baths, brushing and clean upkeep.',
     ],
-    buyerLines: ['You booked a Pool & Spa / De-shedding session for your pet here.'],
-    openers: ['start with trying the Dog Pool & Spa or De-shedding session at Classy Royal Kharadi'],
-    middleFlows: ['mention the helpful staff assistance during Pool & Spa and how much cleaner and lighter the coat felt after de-shedding'],
-    seoKeywords: ['best pet grooming in Kharadi Pune', 'dog bath and hygiene trim in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune'],
-  },
-  'At-Home & Mobile Van': {
-    id: 'chip_mobile_van',
-    text: 'convenient At-Home grooming and Mobile Grooming Van service right at your doorstep in Kharadi Pune',
-    must: /at home|at-home|mobile|van|home|doorstep/i,
-    forbid: /aquarium|fish|tank/i,
-    strictRule: 'Focus strictly on At-Home grooming and the Mobile Grooming Van service. Do NOT mention aquarium fish or tanks.',
-    personas: [
-      'a busy pet parent in Kharadi Pune thrilled with how convenient and stress-free the At-Home / Mobile Grooming Van session was',
+    openers: [
+      'start with bringing your dog for a bath and haircut at Classy Royal Pet Grooming in Kharadi',
+      'start with how gently and patiently groomer Vikas handled your dog during grooming',
+      'start with how clean, fluffy and fresh your dog looked right after the session',
+      'start with visiting this clean dog grooming salon near City Vista on Fountain Road, Kharadi',
+      'start with how neatly the nail clipping, ear cleaning, paw massage or de-shedding was done for your dog',
+      'start in the middle of a thought, casually',
+      'start with your plain verdict about their dog grooming in your own words',
     ],
-    buyerLines: ['You booked the Mobile Grooming Van / At-Home grooming service in Kharadi.'],
-    openers: ['start with booking Classy Royal’s Mobile Grooming Van or At-Home grooming service in Kharadi'],
-    middleFlows: ['highlight how punctual, tidy and comfortable the doorstep grooming session felt for a pet that dislikes travelling'],
-    seoKeywords: ['at home pet grooming option in Kharadi Pune', 'best pet grooming in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune'],
-  },
-  'Groomer Vikas': {
-    id: 'chip_vikas',
-    text: 'groomer Vikas and his patient handling, close attention to detail and gentle care for nervous pets',
-    must: /vikas|groomer|patient|detail|gentle|nervous|first-time|first time/i,
-    strictRule: 'Focus strictly on Groomer Vikas, his patient handling and close attention to detail.',
-    personas: [
-      'a pet parent whose nervous or first-time pet relaxed completely in groomer Vikas’s patient hands, grateful and warm tone',
+    middleFlows: [
+      'highlight the neat breed-style haircut, gentle blow-drying and soft fresh coat that looked adorable afterward',
+      'mention the careful nail clipping, ear cleaning, teeth brushing and paw massage done patiently without rushing',
+      'mention how thorough the combing, brushing and de-shedding session was for keeping the coat light and tangle-free',
+      'describe the clean, hygienic salon tables and stress-free care that kept even a nervous dog relaxed',
+      'talk about the friendly handling by Vikas and easy location near Kolte Patil / City Vista on Fountain Road, Kharadi',
     ],
-    buyerLines: ['Groomer Vikas handled your pet’s grooming session with great patience.'],
-    openers: ['start with thanking groomer Vikas for his patient handling at Classy Royal Pet Grooming'],
-    middleFlows: ['describe how Vikas paid close attention to detail and kept a nervous pet calm throughout the session'],
-    seoKeywords: ['gentle pet groomer near Kolte Patil Kharadi', 'Classy Royal Pet Grooming and Aquarium Pune', 'stress free grooming for nervous pets in Pune'],
-  },
-  'Aquarium & Fish': {
-    id: 'chip_aquarium',
-    text: 'healthy ornamental fish, neat aquarium tanks and helpful tank maintenance services',
-    must: /aquarium|fish|tank|tanks|maintenance|water/i,
-    forbid: /haircut|nail clipping|ear cleaning|cat grooming/i,
-    strictRule: 'Focus strictly on the Aquarium section, ornamental fish, tanks and tank maintenance. Do NOT mention dog haircuts or nail clipping.',
-    personas: [
-      'an aquarium hobbyist in Kharadi Pune who loved the clean fish tanks, healthy fish and maintenance guidance at Classy Royal',
+    seoKeywords: [
+      'dog grooming salon near City Vista Kharadi',
+      'dog bath and breed trim in Kharadi Pune',
+      'dog haircut and hygiene trim in Kharadi Pune',
+      'nail clipping and ear care for dogs in Kharadi',
+      'Classy Royal Pet Grooming Kharadi Pune',
+      'best pet grooming in Kharadi Pune',
+      'gentle pet groomer near Kolte Patil Kharadi',
+      'dog and cat de-shedding in Kharadi Pune',
     ],
-    buyerLines: ['You visited the aquarium section for fish and tank maintenance advice.'],
-    openers: ['start with exploring the aquarium section at Classy Royal Pet Grooming & Aquarium in Kharadi'],
-    middleFlows: ['mention the clean tanks, vibrant fish options and practical aquarium maintenance help provided'],
-    seoKeywords: ['aquarium and fish shop in Kharadi Pune', 'aquarium tank maintenance in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune'],
-  },
-  'Pet Food & Accessories': {
-    id: 'chip_supplies',
-    text: 'well-stocked pet food, treats, toys, leashes and everyday pet accessories',
-    must: /food|pet food|accessories|treats|toys|collar|leash|supplies/i,
-    forbid: /aquarium maintenance|fish tank/i,
-    strictRule: 'Focus strictly on Pet Food and daily Pet Accessories. Do NOT mention aquarium tank maintenance.',
-    personas: [
-      'a pet parent picking up quality pet food and daily accessories in Kharadi Pune, happy with the convenient one-stop stock',
-    ],
-    buyerLines: ['You picked up pet food and everyday accessories here.'],
-    openers: ['start with shopping for pet food and accessories at Classy Royal Pet Grooming & Aquarium'],
-    middleFlows: ['highlight the handy variety of pet food, treats and accessories available right after grooming'],
-    seoKeywords: ['pet food and accessories store in Kharadi', 'trusted pet shop and aquarium in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune'],
-  },
-  'Clean & Stress-Free': {
-    id: 'chip_clean',
-    text: 'clean, hygienic salon setup with calm, stress-free handling for nervous or first-time pets',
-    must: /clean|hygien|stress-free|stress free|calm|nervous|first-time|first time|safe|setup/i,
-  },
-  'Kharadi Pune': {
-    id: 'chip_location',
-    text: 'easy-to-reach Shop No. A/8, Cheryl Building, Kolte Patil near City Vista, Fountain Road, Kharadi, Pune',
-    must: /kharadi|pune|city vista|fountain road|downtown|kolte patil|cheryl|location/i,
-  },
-  'Tank Maintenance': {
-    id: 'chip_tank_maintenance',
-    text: 'neat aquarium tank setup, water quality care and regular tank maintenance services',
-    must: /tank|tanks|maintenance|water|aquarium|setup|clean/i,
-    forbid: /haircut|nail clipping|ear cleaning|cat grooming/i,
-    strictRule: 'Focus strictly on Aquarium tank maintenance, water care and clean tank setup. Do NOT mention dog haircuts or nail clipping.',
-    personas: [
-      'a pet parent in Kharadi Pune who got aquarium tank cleaning and water maintenance help at Classy Royal, happy with the neat setup',
-    ],
-    buyerLines: ['You used their aquarium tank maintenance and cleaning guidance in Kharadi.'],
-    openers: ['start with getting aquarium tank maintenance help at Classy Royal in Kharadi Pune'],
-    middleFlows: ['mention the neat tank cleaning, water clarity advice and dependable upkeep'],
-    seoKeywords: ['aquarium tank maintenance in Kharadi Pune', 'aquarium and fish shop in Kharadi Pune', 'Classy Royal Pet Grooming and Aquarium Pune'],
   },
 };
 
 const ALL_TOPICS = [
-  'location', 'dog_grooming', 'cat_grooming', 'nail_ear_care',
-  'daycare_boarding', 'pool_deshedding', 'mobile_home_service',
-  'vikas_patient_handling', 'aquarium_tanks', 'pet_food_accessories',
-  'clean_hygienic_setup', 'repeat',
-];
-
-const GROOMING_TOPICS = [
-  'location', 'dog_grooming', 'cat_grooming', 'nail_ear_care',
-  'daycare_boarding', 'pool_deshedding', 'mobile_home_service',
-  'vikas_patient_handling', 'pet_food_accessories',
-  'clean_hygienic_setup', 'repeat',
+  'cat_grooming',
+  'cat_hygiene_deshedding',
+  'dog_grooming',
+  'dog_nail_ear_care',
+  'vikas_patient_handling',
+  'clean_hygienic_setup',
+  'location',
+  'repeat',
 ];
 
 const SUPPORTING_TOPICS = [
-  'location', 'vikas_patient_handling', 'clean_hygienic_setup', 'repeat',
+  'location',
+  'vikas_patient_handling',
+  'clean_hygienic_setup',
+  'repeat',
 ];
 
 const PERSONAS = [
+  { id: 'kharadi_cat_parent', cls: 'upper', text: 'a cat parent near City Vista Kharadi relieved to find gentle, patient cat and kitten grooming in Pune' },
   { id: 'kharadi_dog_parent', cls: 'upper', text: 'a dog parent from Kharadi Pune who brought their pup for a bath, trim and nail clipping, delighted by how calm and fluffy the dog looked' },
-  { id: 'cat_parent', cls: 'upper', text: 'a cat parent near City Vista Kharadi relieved to find gentle, patient cat and kitten grooming in Pune' },
-  { id: 'aquarium_buyer', cls: 'middle', text: 'an aquarium enthusiast in Kharadi who checked out the fish tanks, maintenance help and pet food section' },
-  { id: 'first_time_pet', cls: 'middle', text: 'a pet parent whose nervous first-time pet stayed completely relaxed with groomer Vikas, warm and grateful tone' },
+  { id: 'first_time_pet', cls: 'middle', text: 'a pet parent whose nervous first-time dog or cat stayed completely relaxed with groomer Vikas, warm and grateful tone' },
+  { id: 'regular_grooming_client', cls: 'middle', text: 'a regular pet parent in Ashoka Nagar Kharadi who brings their cat or dog here for routine baths, hygiene trims and de-shedding' },
   { id: 'local_pune', cls: 'mass', text: 'a local resident from Fountain Road / Kharadi Pune, speaks plain and natural, short sentences, a little loose grammar is fine' },
-  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense pet parent, few words, says only what stood out about cleanliness and gentle handling' },
+  { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense pet parent, few words, says only what stood out about cleanliness, gentle handling and neat grooming' },
 ];
 
 const WRITING_STYLES = [
@@ -340,71 +332,88 @@ const WRITING_STYLES = [
 ];
 
 const HINGLISH_LEVELS = [
-  'mostly Hindi words, only a few English words like pet grooming, bath, trim, nail clipping, ear care, cat, dog, aquarium, fish, food',
+  'mostly Hindi words, only a few English words like cat grooming, dog grooming, bath, trim, haircut, nail clipping, ear care, de-shedding, salon',
   'half Hindi, half English words',
   'Hindi grammar but many common English words mixed in',
 ];
 
 const OPENERS = [
-  'start with bringing your dog or cat for grooming at Classy Royal Pet Grooming & Aquarium in Kharadi',
+  'start with bringing your cat or dog for grooming at Classy Royal Pet Grooming in Kharadi',
   'start with how gently and patiently groomer Vikas handled your nervous pet',
-  'start with how clean, hygienic and stress-free the salon setup felt',
-  'start with checking out their aquarium section and pet food/accessories right after grooming',
-  'start with finding this convenient pet salon near City Vista on Fountain Road, Kharadi',
+  'start with how clean, hygienic and stress-free the grooming salon felt',
+  'start with how soft, fresh and neatly trimmed your dog or cat came out',
+  'start with finding this convenient pet grooming salon near City Vista on Fountain Road, Kharadi',
   'start in the middle of a thought, casually',
   'start with your plain verdict in your own words',
 ];
 
 const MIDDLE_FLOWS = [
-  'mention the neat breed-style haircut, gentle drying, nail clipping and ear care that left your pet looking fresh and happy',
-  'highlight how calm and patient groomer Vikas was with a nervous or first-time pet throughout the session',
-  'describe the unique combination of a clean grooming salon alongside healthy aquarium fish, tank maintenance and pet food supplies',
-  'talk about the hygienic tables, friendly guidance and easy access near Kolte Patil / City Vista on Fountain Road, Kharadi',
+  'mention the neat breed-style haircut, gentle blow-drying, nail clipping and ear care that left your dog looking fresh and happy',
+  'mention how gently and calmly they handled your cat through bathing, brushing, de-shedding and eye/ear cleaning',
+  'highlight how calm and patient groomer Vikas was with a nervous or first-time pet throughout the grooming session',
+  'talk about the hygienic grooming tables, friendly care and easy access near Kolte Patil / City Vista on Fountain Road, Kharadi',
 ];
 
 const ENDINGS = [
-  'end with a small heartfelt thanks to Vikas and the Classy Royal team',
-  'end by saying you would recommend Classy Royal Pet Grooming & Aquarium to pet parents in Kharadi Pune',
+  'end with a small heartfelt thanks to Vikas and the Classy Royal Pet Grooming team',
+  'end by saying you would recommend Classy Royal Pet Grooming to cat and dog parents in Kharadi Pune',
   'end by saying your pet will definitely come back for regular grooming',
   'end with a short plain remark about your pet leaving super happy and fresh',
   'just stop naturally after your last point, no wrap-up line',
 ];
 
 const BUYER_LINES = [
+  'You brought your cat for a calm, gentle grooming and de-shedding session here.',
   'You brought your dog for a bath, drying and breed-style trim here.',
-  'You booked gentle grooming for your cat / kitten in Kharadi.',
-  'You visited for careful nail clipping, ear cleaning and hygiene trimming.',
-  'You explored their aquarium fish section and picked up pet food.',
+  'You booked gentle kitten grooming with nail clipping and ear/eye cleaning in Kharadi.',
+  'You visited for careful dog nail clipping, ear cleaning and hygiene trimming.',
 ];
 
 const EXAMPLES = {
   ENGLISH: [
     'Loved the gentle bath, trim and clean setup at Classy Royal Pet Grooming in Kharadi.',
     'Brought my nervous pup to Fountain Road near City Vista, groomer Vikas was super patient and the haircut turned out adorable.',
-    'Visited Classy Royal Pet Grooming & Aquarium at Cheryl Building Kolte Patil in Kharadi Pune for my dog’s bath, breed-style trim and nail clipping. The whole salon is clean and hygienic, and Vikas handled my first-time pet so patiently that there was zero stress. Loved that they also have a neat aquarium section and pet food accessories right inside. Definitely our go-to pet salon in Kharadi.',
+    'Visited Classy Royal Pet Grooming at Cheryl Building Kolte Patil in Kharadi Pune for my cat’s bath, gentle brushing and nail clipping. The whole salon is clean and hygienic, and Vikas handled my nervous pet so patiently that there was zero stress. My cat came home soft, fresh and relaxed, and we now trust them for every grooming visit in Kharadi.',
   ],
   HINGLISH: [
-    'kharadi pune me pet grooming aur hygiene dono bahut achhi mili.',
-    'city vista ke paas Classy Royal me dog bath aur trim karwaya tha, groomer Vikas ne bahut pyaar aur patience se handle kiya.',
-    'fountain road kharadi me Kolte Patil Cheryl Building ke paas Classy Royal Pet Grooming & Aquarium gaye the apne pet ke liye aur experience kaafi badhiya raha. Salon ekdum clean aur hygienic hai, Vikas ne nervous pet ko bina daraye nail clipping aur haircut kar diya. Andar aquarium fish aur pet food accessories bhi mil jaati hain, Kharadi me best jagah hai.',
+    'kharadi pune me cat aur dog grooming aur safai dono bahut achhi mili.',
+    'city vista ke paas Classy Royal Pet Grooming me dog bath aur trim karwaya tha, groomer Vikas ne bahut pyaar aur patience se handle kiya.',
+    'fountain road kharadi me Kolte Patil Cheryl Building ke paas Classy Royal Pet Grooming gaye the apni cat ki grooming ke liye aur experience kaafi badhiya raha. Salon ekdum clean aur hygienic hai, Vikas ne nervous cat ko bina daraye nail clipping, ear cleaning aur brushing kar di, Kharadi me best grooming jagah hai.',
   ],
-};
+function pickModel(recentModels, onlySeriesIndex = null) {
+  const flat = [];
+  const sourceSeries =
+    onlySeriesIndex !== null && MODEL_SERIES[onlySeriesIndex]
+      ? [MODEL_SERIES[onlySeriesIndex]]
+      : MODEL_SERIES;
 
-/* =====================================================================
-   ENGINE  (Master Length Rotation + Single-Keyword Selection + Strict Alignment)
-   ===================================================================== */
-const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-const chance = (p) => Math.random() < p;
-const shuffle = (arr) => [...arr].sort(() => Math.random() - 0.5);
-const countWords = (t) => t.trim().split(/\s+/).filter(Boolean).length;
-
-function pickWeighted(items) {
-  const total = items.reduce((s, i) => s + i.w, 0);
-  let r = Math.random() * total;
-  for (const i of items) {
-    if ((r -= i.w) <= 0) return i;
+  for (const sr of sourceSeries) {
+    const total = sr.variants.reduce((a, v) => a + v[1], 0);
+    for (const [name, vw] of sr.variants) {
+      if (recentModels.includes(name)) continue;
+      flat.push({ name, series: sr.n, w: sr.w * (vw / total) });
+    }
   }
-  return items[0];
+  const fallbackSeries = sourceSeries[0] || MODEL_SERIES[0];
+  return pickWeighted(flat.length ? flat : [{ name: fallbackSeries.variants[0][0], series: fallbackSeries.n, w: 1 }]);
+}
+function choosePersona(recent, list = PERSONAS) {
+  const lastVoices = recent.map((r) => r.voice).filter(Boolean).slice(-12);
+  const lastClass = recent.map((r) => r.cls).filter(Boolean).slice(-2);
+
+  let pool = list.filter((v) => !lastVoices.includes(v.id));
+  if (lastClass.length === 2 && lastClass[0] === lastClass[1]) {
+    const diffClass = pool.filter((v) => v.cls !== lastClass[1]);
+    if (diffClass.length) pool = diffClass;
+  }
+  return pick(pool.length ? pool : list);
+}
+
+// Auto-rotates internal grooming sub-categories inside Cat Grooming or Dog Grooming
+function chooseSubTopic(subTopics, recent) {
+  const last = recent.map((r) => r.topic).filter(Boolean).slice(-5);
+  const pool = subTopics.filter((t) => !last.includes(t.id));
+  return pick(pool.length ? pool : subTopics);
 }
 
 function pickModel(recentModels) {
@@ -419,15 +428,16 @@ function pickModel(recentModels) {
   return pickWeighted(flat.length ? flat : [{ name: MODEL_SERIES[0].variants[0][0], series: MODEL_SERIES[0].n, w: 1 }]);
 }
 
+/* ---- Master Dynamic Length System (1 to 8 Lines · Forced Tier Rotation) ---- */
 const LENGTHS = [
   { w: 11, lines: 1, bucket: 'short',  min: 9,  max: 15,  rule: 'STRICTLY ONE short line (1 crisp sentence, 10 to 15 words total). Be super brief and direct.' },
   { w: 20, lines: 2, bucket: 'short',  min: 16, max: 24,  rule: 'STRICTLY TWO short lines (1 to 2 crisp sentences, 17 to 23 words total). Keep it short and punchy.' },
   { w: 15, lines: 3, bucket: 'medium', min: 26, max: 35,  rule: 'THREE lines (2 natural sentences, 27 to 34 words total).' },
   { w: 16, lines: 4, bucket: 'medium', min: 37, max: 47,  rule: 'FOUR lines (3 sentences, 38 to 46 words total).' },
   { w: 11, lines: 5, bucket: 'medium', min: 49, max: 60,  rule: 'FIVE lines (3 to 4 sentences, 50 to 59 words total).' },
-  { w: 12, lines: 6, bucket: 'long',   min: 62, max: 74,  rule: 'SIX detailed lines (4 sentences, 63 to 73 words total). Share concrete details about the grooming session, cleanliness, patient handling and aquarium/pet supplies.' },
-  { w: 9,  lines: 7, bucket: 'long',   min: 75, max: 88,  rule: 'SEVEN detailed lines (4 to 5 sentences, 76 to 87 words total). Tell the full experience in Kharadi Pune from arriving at Cheryl Building to gentle handling by Vikas, hygiene and pet happiness.' },
-  { w: 6,  lines: 8, bucket: 'long',   min: 89, max: 105, rule: 'EIGHT rich lines (5 to 6 sentences, 90 to 103 words total). Write a thorough heartfelt review covering your pet, the services done, groomer Vikas’s patience, clean hygienic setup, aquarium/supplies bonus and why you trust Classy Royal.' },
+  { w: 12, lines: 6, bucket: 'long',   min: 62, max: 74,  rule: 'SIX detailed lines (4 sentences, 63 to 73 words total). Share concrete details about the grooming session, cleanliness, gentle coat/nail care and patient handling.' },
+  { w: 9,  lines: 7, bucket: 'long',   min: 75, max: 88,  rule: 'SEVEN detailed lines (4 to 5 sentences, 76 to 87 words total). Tell the full grooming experience in Kharadi Pune from arriving at Cheryl Building to gentle handling by Vikas, hygiene and pet happiness.' },
+  { w: 6,  lines: 8, bucket: 'long',   min: 89, max: 105, rule: 'EIGHT rich lines (5 to 6 sentences, 90 to 103 words total). Write a thorough heartfelt review covering your cat or dog, the grooming services done, groomer Vikas’s patience, clean hygienic setup and why you trust Classy Royal Pet Grooming.' },
 ];
 
 const SERVER_LENGTHS = [];
@@ -480,16 +490,14 @@ function choosePersona(recent) {
   return pick(pool.length ? pool : PERSONAS);
 }
 
+// Balanced rotation across Cat Grooming, Dog Grooming & Salon Strengths
 function chooseTopic(recent) {
-  const last = recent.map((r) => r.topic).filter(Boolean).slice(-12);
-  // 80% Grooming / Day Care / Boarding / Supplies · 20% Aquarium
-  if (Math.random() < 0.2) {
-    return TOPICS.aquarium_tanks;
-  }
-  const pool = GROOMING_TOPICS.filter((t) => !last.includes(t));
-  return TOPICS[pick(pool.length ? pool : GROOMING_TOPICS)];
+  const last = recent.map((r) => r.topic).filter(Boolean).slice(-6);
+  const pool = ALL_TOPICS.filter((t) => !last.includes(t));
+  return TOPICS[pick(pool.length ? pool : ALL_TOPICS)];
 }
 
+// Single-button selection only: accepts only 'Cat Grooming' or 'Dog Grooming'
 function chosenChips(body) {
   const labels = Array.isArray(body.selectedChips) ? body.selectedChips : [];
   const valid = labels.filter((l) => typeof l === 'string' && CHIPS[l]).slice(0, 1);
@@ -534,10 +542,11 @@ const HINDI_WORDS = new Set([
 ]);
 
 const KW_STOP_WORDS = new Set([
-  'classy', 'royal', 'pet', 'grooming', 'aquarium', 'kharadi', 'pune', 'maharashtra',
+  'classy', 'royal', 'pet', 'grooming', 'salon', 'kharadi', 'pune', 'maharashtra',
   'fountain', 'road', 'downtown', 'city', 'vista', 'kolte', 'patil', 'cheryl', 'best', 'near', 'in', 'and', 'for',
 ]);
 
+/* ------------------ Memory & 120-Review Anti-Repetition ------------------ */
 const HISTORY = [];
 const HITS = new Map();
 
@@ -583,6 +592,7 @@ function rateLimited(request) {
   return arr.length > 35;
 }
 
+/* ------------------ Auto-Repair & Cleaning Pipeline ------------------ */
 function scrubRobotic(text) {
   const startedUpper = /^[A-Z]/.test(text);
   let t = text
@@ -702,13 +712,14 @@ function startsBanned(text) {
   return BANNED_OPENINGS.some((b) => t.startsWith(b.toLowerCase()));
 }
 
+/* ------------------ Compressed Prompt Builder (Cat & Dog Grooming Only) ------------------ */
 function buildPrompt(body, recent) {
   const language = body.language === 'HINGLISH' ? 'HINGLISH' : 'ENGLISH';
-  const businessName = String(body.businessName || 'Classy Royal Pet Grooming & Aquarium').slice(0, 120);
-  const category = String(body.category || 'PET GROOMING SALON, AQUARIUM & PET SUPPLIES IN KHARADI, PUNE').slice(0, 200);
+  const businessName = String(body.businessName || 'Classy Royal Pet Grooming').slice(0, 120);
+  const category = String(body.category || 'CAT GROOMING & DOG GROOMING SALON IN KHARADI, PUNE').slice(0, 200);
   const description = String(
     body.description ||
-      '5.0-star rated pet grooming salon and aquarium at Shop No. A/8, Cheryl Building, Kolte Patil, near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune (opens 9 AM), known for gentle stress-free dog baths, drying, breed-style/hygiene trims, nail clipping, ear care, cat/kitten grooming, patient handling by groomer Vikas, aquarium fish, tank maintenance, pet food and accessories.'
+      '5.0-star rated pet grooming salon at Shop No. A/8, Cheryl Building, Kolte Patil, near City Vista, Fountain Road, Downtown Rd, Kharadi, Pune (opens 9 AM), specializing exclusively in gentle, stress-free cat grooming and dog grooming including baths, blow-drying, breed-style and hygiene trims, de-shedding, nail clipping, ear and eye cleaning, teeth brushing, paw massage and patient handling by groomer Vikas.'
   ).slice(0, 600);
   const city = String(body.city || 'Kharadi, Pune, Maharashtra').slice(0, 120);
 
@@ -721,41 +732,75 @@ function buildPrompt(body, recent) {
   const isShort = length.bucket === 'short';
   const isLong = length.bucket === 'long';
 
-  const picked = !isStrictChip && !isShort && chance(0.58) ? pickModel(recentModels) : null;
+  // Rotates category-matched grooming packages automatically even when Cat/Dog button is active
+  const picked = !isShort && chance(0.55)
+    ? pickModel(recentModels, isStrictChip ? activeChip.seriesIndex : null)
+    : null;
   const model = picked ? picked.name : null;
 
   const persona = isStrictChip
-    ? { id: `chip_${activeChip.id}`, cls: 'middle', text: pick(activeChip.personas) }
-    : choosePersona(recent);
+    ? choosePersona(recent, activeChip.personas)
+    : choosePersona(recent, PERSONAS);
 
-  const primaryTopic = activeChip
-    ? { id: activeChip.id, text: activeChip.text, must: activeChip.must, forbid: activeChip.forbid || null }
-    : chooseTopic(recent);
+  let primaryTopic;
+  if (isStrictChip && Array.isArray(activeChip.subTopics) && activeChip.subTopics.length) {
+    const chosenSub = chooseSubTopic(activeChip.subTopics, recent);
+    primaryTopic = {
+      id: chosenSub.id,
+      text: chosenSub.text,
+      must: chosenSub.must,
+      forbid: activeChip.forbid || null,
+    };
+  } else if (activeChip) {
+    primaryTopic = {
+      id: activeChip.id,
+      text: activeChip.text,
+      must: activeChip.must,
+      forbid: activeChip.forbid || null,
+    };
+  } else {
+    primaryTopic = chooseTopic(recent);
+  }
   const extraChips = [];
 
   let bonusTopic = null;
   let secondBonusTopic = null;
   if (length.lines >= 4 && (isLong || chance(0.65))) {
-    const bonusPool = isStrictChip ? SUPPORTING_TOPICS : ALL_TOPICS;
-    const recentTopics = recent.map((r) => r.topic).filter(Boolean).slice(-12);
-    const freshPool = bonusPool.filter((t) => t !== primaryTopic.id && !recentTopics.includes(t));
-    const candidateKey = pick(freshPool.length ? freshPool : bonusPool.filter((t) => t !== primaryTopic.id));
-    if (candidateKey && TOPICS[candidateKey]) bonusTopic = TOPICS[candidateKey];
-
-    if (isLong) {
-      const secondPool = SUPPORTING_TOPICS.filter(
-        (t) => t !== primaryTopic.id && (!bonusTopic || t !== bonusTopic.id)
+    if (isStrictChip && Array.isArray(activeChip.subTopics)) {
+      const recentTopics = recent.map((r) => r.topic).filter(Boolean).slice(-6);
+      const otherSubs = activeChip.subTopics.filter(
+        (t) => t.id !== primaryTopic.id && !recentTopics.includes(t.id)
       );
-      const secondKey = pick(secondPool);
-      if (secondKey && TOPICS[secondKey]) secondBonusTopic = TOPICS[secondKey];
+      const fallbackSubs = activeChip.subTopics.filter((t) => t.id !== primaryTopic.id);
+      bonusTopic = pick(otherSubs.length ? otherSubs : fallbackSubs);
+
+      if (isLong) {
+        const secondPool = SUPPORTING_TOPICS.filter((t) => t !== 'vikas_patient_handling' || !primaryTopic.id.includes('vikas'));
+        const secondKey = pick(secondPool);
+        if (secondKey && TOPICS[secondKey]) secondBonusTopic = TOPICS[secondKey];
+      }
+    } else {
+      const bonusPool = ALL_TOPICS;
+      const recentTopics = recent.map((r) => r.topic).filter(Boolean).slice(-12);
+      const freshPool = bonusPool.filter((t) => t !== primaryTopic.id && !recentTopics.includes(t));
+      const candidateKey = pick(freshPool.length ? freshPool : bonusPool.filter((t) => t !== primaryTopic.id));
+      if (candidateKey && TOPICS[candidateKey]) bonusTopic = TOPICS[candidateKey];
+
+      if (isLong) {
+        const secondPool = SUPPORTING_TOPICS.filter(
+          (t) => t !== primaryTopic.id && (!bonusTopic || t !== bonusTopic.id)
+        );
+        const secondKey = pick(secondPool);
+        if (secondKey && TOPICS[secondKey]) secondBonusTopic = TOPICS[secondKey];
+      }
     }
   }
 
   const opener = isStrictChip
-    ? pick(activeChip.openers)
+    ? chooseFrom(activeChip.openers, 'opener', recent, 6)
     : chooseFrom(OPENERS, 'opener', recent, 9);
   const middleFlow = isStrictChip
-    ? pick(activeChip.middleFlows)
+    ? chooseFrom(activeChip.middleFlows, 'mid', recent, 4)
     : chooseFrom(MIDDLE_FLOWS, 'mid', recent, 5);
   const ending = chooseFrom(ENDINGS, 'ending', recent, 5);
 
@@ -774,45 +819,11 @@ function buildPrompt(body, recent) {
         : '';
 
   const mentionName = length.lines >= 3 && chance(0.45);
-  const mentionGroomer = length.lines >= 4 && (primaryTopic.id === 'vikas_patient_handling' || primaryTopic.id === 'chip_vikas' ? chance(0.75) : chance(0.35));
-  const useEmoji = chance(0.08);
-
-  const includeSeo = length.lines >= 2;
-  const seo = chooseKeyword(recent, isStrictChip ? activeChip.seoKeywords : SEO_KEYWORDS);
-  const kwPlacement = pick(KEYWORD_PLACEMENTS);
-
-  const languageBlock =
-    language === 'HINGLISH'
-      ? `LANGUAGE: HINGLISH = Hindi sentences typed in Roman/English letters like a Pune / Maharashtra pet parent on WhatsApp. Level: ${hinglishLevel}. Hindi grammar (hai, tha, kiya, mila, nahi, bahut, aur, ke liye). Pet/grooming/aquarium/SEO words can stay in English. Never write a full English sentence. No Devanagari.`
-      : `LANGUAGE: Simple natural Indian English. Do not use Hindi words.`;
-
-  const examples = shuffle(EXAMPLES[language]).map((e) => `- ${e}`).join('\n');
-
-  const punctuationRule = useFullStop
-    ? `- FULL STOPS: End every sentence with a full stop (.) and end the review with a full stop (.). No exclamation marks or dashes.`
-    : `- NO FULL STOPS: Do NOT use a full stop (.) anywhere. Use commas, "aur"/"and", or natural flow.`;
-
-  const prompt = `${languageBlock}
-
-You are ${persona.text}. ${buyerLine}You visited this ${SHOP_WORD} for ${isStrictChip ? activeChip.text : PRODUCT_WORD} and are writing a Google Maps review.
-Business: ${businessName} (${city}) | ${category}
-About: ${description}
-
-Tone samples (feel only, never copy words/structure):
-${examples}
-
-THIS REVIEW:
-- TARGET LENGTH (CRITICAL — DO NOT IGNORE): ${length.rule} You MUST stay strictly within ${length.min} to ${length.max} words.
-- Main topic: ${primaryTopic.text}.
-${isStrictChip ? `- STRICT SERVICE BOUNDARY: ${activeChip.strictRule}` : ''}
-${bonusTopic ? `- Also weave in a natural mention of ${bonusTopic.text}.` : '- Keep it focused strictly on the main topic.'}
-${secondBonusTopic ? `- Since this is a longer review, also naturally touch on ${secondBonusTopic.text}.` : ''}
-- Style: ${style}.
-- Opening: ${opener}.
+  const mentionGroomer = length.lines >= 4 && (primaryTopic.id.includes('vikas') ? chance(0.75) : chance(0.35));
 ${length.lines >= 4 ? `- Middle flow: ${middleFlow}.` : ''}
 ${length.lines >= 3 ? `- Ending: ${ending}.` : '- Stop immediately after the short point — no extra wrap-up sentence.'}
 ${includeSeo ? `- SEO KEYWORD (MANDATORY): Naturally include the phrase "${seo}" ${kwPlacement}.` : '- Keep it ultra-brief; no need to force a long keyword phrase.'}
-${mentionName ? `- Mention "Classy Royal Pet Grooming & Aquarium" or "Classy Royal" once naturally.` : '- Do not repeat the full salon name.'}
+${mentionName ? `- Mention "Classy Royal Pet Grooming" or "Classy Royal" once naturally.` : '- Do not repeat the full salon name.'}
 ${model ? `- You may mention ${model}.` : ''}
 ${mentionGroomer ? `- Mention "${OWNER_NAME}" once naturally.` : '- Do not name any person.'}
 ${useEmoji ? '- One emoji at the very end is allowed.' : '- No emojis.'}
@@ -822,7 +833,7 @@ RULES:
 ${punctuationRule}
 - Never start with: ${BANNED_OPENINGS.join(', ')}.
 - Sound like a real human pet parent praising from the heart, not an ad. No hashtags, slogans, keyword stuffing, or heavy marketing words.
-- SERVICE ACCURACY: Only mention verified services from the official website (dog baths, drying, breed-style/hygiene trims, nail clipping, ear & eye cleaning, teeth brushing/dental spray, paw massage, perfume, de-shedding, Dog Pool & Spa, cat/kitten grooming & Express Hygiene, Day Care & Boarding with private suites, At-Home & Mobile Grooming Van, aquarium fish, tank maintenance, pet food and accessories). Never invent vet surgery or vaccines.
+- SERVICE ACCURACY: Only mention verified Cat Grooming and Dog Grooming services (baths, blow-drying, full body & breed-style haircuts, hygiene trims, combing/brushing, de-shedding, nail clipping, ear cleaning, eye cleaning, teeth brushing/dental spray, paw massage, and patient handling by groomer Vikas). Never invent unrelated services, vet surgery, or vaccines.
 - No fake facts: no other pet salon names, no exact rupee prices, no fake discount percentages.
 - Complete thought only. Output ONLY the review text.`;
 
@@ -843,12 +854,13 @@ async function callGemini(apiKey, payload, signal) {
   return { res, data };
 }
 
+/* ------------------ Single-Shot Attempt + Auto-Repair ------------------ */
 async function attempt(apiKey, body, recent, signal, strict = true) {
   const built = buildPrompt(body, recent);
   const { prompt, length, persona, topic, extraChips, opener, middleFlow, ending, seo, model, language, useFullStop } = built;
 
   const payload = {
-    contents: [{ role: 'user', parts: [{ text: `Write the review for ${body.businessName || 'Classy Royal Pet Grooming & Aquarium'} now.` }] }],
+    contents: [{ role: 'user', parts: [{ text: `Write the review for ${body.businessName || 'Classy Royal Pet Grooming'} now.` }] }],
     systemInstruction: { parts: [{ text: prompt }] },
     generationConfig: {
       temperature: 1.0,
@@ -896,7 +908,7 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
     if (startsBanned(review)) return { ok: false, error: 'Banned opening used.' };
     if (!languageOk(review, language, words)) return { ok: false, error: 'Wrong language style.' };
     if (!topic.must.test(review)) return { ok: false, error: 'Review missed the selected topic.' };
-    if (topic.forbid && topic.forbid.test(review)) return { ok: false, error: 'Review mentioned an unrelated service.' };
+    if (topic.forbid && topic.forbid.test(review)) return { ok: false, error: 'Review mentioned the other pet category.' };
     if (/\b(surgery|vaccine|vaccination)\b/i.test(review)) {
       return { ok: false, error: 'Mentioned unverified vet service.' };
     }
